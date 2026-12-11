@@ -34,7 +34,7 @@ import org.intellij.lang.annotations.JdkConstants
 fun WeightTrackingScreen(pes: Double, pesObjectiu: Double, alçada: Int) {
     var listPes = mutableListOf<Double>()
     var pesNou: Double by remember { mutableStateOf(pes) }
-    var _pes: Double by remember { mutableStateOf(pes) }
+    var textPes by remember { mutableStateOf(pes.toString()) }
 
     Column(Modifier.fillMaxHeight()) {
         Row(Modifier
@@ -47,7 +47,7 @@ fun WeightTrackingScreen(pes: Double, pesObjectiu: Double, alçada: Int) {
                     .padding(4.dp)
                     .wrapContentHeight()) {
                     Text("Pes actual")
-                    Text("$pes Kg", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("$pesNou Kg", fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
             }
             Card(Modifier
@@ -67,7 +67,7 @@ fun WeightTrackingScreen(pes: Double, pesObjectiu: Double, alçada: Int) {
                     .padding(4.dp)
                     .wrapContentHeight()) {
                     Text("IMC")
-                    var imc = CalculadoraIMC.calcularIMC(pes, alçada)
+                    var imc = CalculadoraIMC.calcularIMC(pesNou, alçada)
                     Text("$imc ", fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
             }
@@ -78,14 +78,16 @@ fun WeightTrackingScreen(pes: Double, pesObjectiu: Double, alçada: Int) {
         )
         OutlinedTextField(
             label = { Text(text = "Nou pes kg") },
-            onValueChange = { _pes = it.toDouble() },
-            value = pes.toString(),
+            onValueChange = { textPes = it },
+            value = textPes,
             modifier = Modifier.padding(8.dp).fillMaxWidth()
             )
         Button(
             onClick = {
-                pesNou = _pes
-                listPes.add(pesNou)
+                textPes.toDoubleOrNull()?.let { nouPes ->
+                    pesNou = nouPes
+                    listPes.add(nouPes)
+                }
             },
             modifier = Modifier
                 .fillMaxWidth()

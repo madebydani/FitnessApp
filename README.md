@@ -8,6 +8,69 @@ La secció **Entrenament** carrega exercicis en blocs de 12 a mesura que es desp
 
 ---
 
+## 🧪 Proves unitàries i d'integració
+
+Pràctica de testing de FitnessApp · Branca **`practica-tests-unitaris`**
+
+S’han executat 16 proves locals i 3 instrumentades, totes correctes.
+
+Les proves locals inclouen els 15 casos de l'IMC i la prova d'exemple existent. Les instrumentades inclouen les dues integracions i la prova de context existent.
+
+### Resultats de les execucions
+
+| Proves de l'IMC | Proves instrumentades |
+| :---: | :---: |
+| [![15 proves de l'IMC correctes](docs/proves/final.png)](docs/proves/final.png) | [![3 proves instrumentades correctes](docs/proves/integracio-final.png)](docs/proves/integracio-final.png) |
+
+### Codi de les proves
+
+| Fitxer | Què comprova |
+| :--- | :--- |
+| [CalculadoraIMCUnitTest.kt](app/src/test/java/org/insbaixcamp/fitnessapp/CalculadoraIMCUnitTest.kt) | Càlcul de l'IMC, arrodoniment, casos límit, entrades invàlides i pesos no finits. |
+| [PreferencesIntegrationTest.kt](app/src/androidTest/java/org/insbaixcamp/fitnessapp/PreferencesIntegrationTest.kt) | Escriptura i lectura amb el gestor i les preferències reals d'Android. |
+| [WeightTrackingIntegrationTest.kt](app/src/androidTest/java/org/insbaixcamp/fitnessapp/WeightTrackingIntegrationTest.kt) | Introducció d'un pes, acció de guardar i actualització del pes actual i de l'IMC. |
+
+### Informes de la pràctica
+
+📄 **[Informe de proves unitàries](informe-proves-unitaries.md)** — taules dels casos, càlculs esperats, regressió controlada i cicle Red–Green.
+
+📄 **[Informe de proves d'integració](informe-proves-integracio.md)** — components comprovats, error detectat a Seguiment, correcció i resultats.
+
+<details>
+<summary><strong>Veure les captures del procés de proves</strong></summary>
+
+#### 1. Execució inicial
+
+Les set proves originals passen abans d'ampliar els casos.
+
+![Set proves originals correctes](docs/proves/inicial.png)
+
+#### 2. Regressió controlada
+
+L'arrodoniment temporal a nombres enters provoca cinc fallades. En restaurar el càlcul a dues xifres decimals, les tretze proves tornen a passar.
+
+| Defecte introduït | Càlcul restaurat |
+| :---: | :---: |
+| ![Cinc fallades amb el defecte temporal](docs/proves/regressio.png) | ![Tretze proves correctes després de restaurar](docs/proves/restauracio.png) |
+
+#### 3. Nou requisit: pesos no finits
+
+Les proves de `NaN` i infinit fallen abans d'afegir la validació amb `isFinite()`. Després del canvi, els quinze casos de l'IMC passen.
+
+![Dues fallades abans de validar els pesos no finits](docs/proves/no-finits-red.png)
+
+#### 4. Error d'integració detectat
+
+La prova de Seguiment detecta que el pes mostrat no s'actualitzava. S'ha corregit la pantalla perquè el pes actual i l'IMC utilitzin el pes desat.
+
+![Fallada d'integració abans de corregir Seguiment](docs/proves/integracio-abans.png)
+
+</details>
+
+Les proves d'integració no demostren la persistència del pes després de tancar l'aplicació. El llistat, la paginació, les fotografies i el recurs per defecte també s'han comprovat a l'emulador.
+
+---
+
 ## 🎨 Visualització de la Interfície (UI)
 
 | Perfil | Seguiment del pes | Edició del perfil |
@@ -54,10 +117,6 @@ La secció **Entrenament** carrega exercicis en blocs de 12 a mesura que es desp
 2. Obre el projecte amb **Android Studio** i espera que Gradle sincronitzi les dependències.
 3. Executa l'aplicació en un emulador o en un dispositiu amb Android 7.0 o superior.
 
-
-## Comprovacions
-
-Compilació debug i 8 proves unitàries superades. Llistat, paginació, fotografies i recurs per defecte comprovats a l’emulador d’Android Studio.
 
 ## Recursos de tercers
 

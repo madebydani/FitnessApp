@@ -62,4 +62,84 @@ class CalculadoraIMCUnitTest {
         val imc = CalculadoraIMC.calcularIMC(-70.0, 170)
         assertEquals(0.0, imc, 0.0)
     }
+
+    @Test
+    fun calcularIMC_pes80Alcada200_retorna20() {
+        val pes = 80.0
+        val alcada = 200
+
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+
+        assertEquals(20.0, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_pesDecimal_retorna2367() {
+        val pes = 72.5
+        val alcada = 175
+
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+
+        assertEquals(23.67, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_arrodoneixADosDecimals() {
+        val pes = 65.0
+        val alcada = 173
+
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+
+        assertEquals(21.72, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_limitPositiu_retorna10000() {
+        val pes = 1.0
+        val alcada = 1
+
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+
+        assertEquals(10000.0, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_pesIAlcadaZero_retornaZero() {
+        val pes = 0.0
+        val alcada = 0
+
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+
+        assertEquals(0.0, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_pesNegatiuProperAZero_retornaZero() {
+        val pes = -0.01
+        val alcada = 180
+
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+
+        assertEquals(0.0, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_pesNaN_retornaZero() {
+        val pes = Double.NaN
+        val alcada = 170
+
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+
+        assertEquals(0.0, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_pesInfinit_retornaZero() {
+        val pes = Double.POSITIVE_INFINITY
+        val alcada = 170
+
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+
+        assertEquals(0.0, resultat, 0.000001)
+    }
 }
