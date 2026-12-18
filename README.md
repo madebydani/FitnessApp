@@ -22,6 +22,12 @@ Les proves locals inclouen els 15 casos de l'IMC i la prova d'exemple existent. 
 | :---: | :---: |
 | [![15 proves de l'IMC correctes](docs/proves/final.png)](docs/proves/final.png) | [![3 proves instrumentades correctes](docs/proves/integracio-final.png)](docs/proves/integracio-final.png) |
 
+### Workflow de GitHub Actions
+
+[![Workflow android.yml amb tots els jobs correctes](docs/proves/workflow.png)](docs/proves/workflow.png)
+
+Proves unitàries i Android Lint en paral·lel, després les proves d'integració i, al final, la generació de l'APK de debug.
+
 ### Codi de les proves
 
 | Fitxer | Què comprova |
