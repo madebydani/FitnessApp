@@ -106,17 +106,6 @@ Les proves d'integració no demostren la persistència del pes després de tanca
 - **Entorn de desenvolupament:** Android Studio
 - **Mínim SDK suportat:** API 24 (Android 7.0)
 
----
-
-## 🚀 Com executar-la
-
-1. Clona el repositori:
-   ```bash
-   git clone https://github.com/madebydani/FitnessApp.git
-   ```
-2. Obre el projecte amb **Android Studio** i espera que Gradle sincronitzi les dependències.
-3. Executa l'aplicació en un emulador o en un dispositiu amb Android 7.0 o superior.
-
 
 ## Recursos de tercers
 
